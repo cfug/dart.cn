@@ -36,7 +36,7 @@ void main() {
     expect(response.statusCode, 200);
 
     final headHtml = response.document!.head!.innerHtml;
-    expect(headHtml, contains('Google+Sans+Flex'));
+    expect(headHtml, contains('google-sans-flex'));
     expect(headHtml, contains('Roboto+Serif'));
   });
 
