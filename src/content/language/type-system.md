@@ -207,7 +207,8 @@ type hierarchy:
 
 <img src="/assets/img/language/type-hierarchy.png" class="diagram-wrap" alt="a hierarchy of animals where the supertype is Animal and the subtypes are Alligator, Cat, and HoneyBadger. Cat has the subtypes of Lion and MaineCoon">
 
-<a name="use-proper-return-types"></a>
+<FragmentTarget id="use-proper-return-types" />
+
 ### Use sound return types when overriding methods
 
 ### 重写方法时，使用类型安全的返回值
@@ -263,7 +264,8 @@ class HoneyBadger extends Animal {
 }
 ```
 
-<a name="use-proper-param-types"></a>
+<FragmentTarget id="use-proper-param-types" />
+
 ### Use sound parameter types when overriding methods
 
 ### 重写方法时，使用类型安全的参数。
@@ -849,7 +851,8 @@ and [Use sound parameter types when overriding methods](#use-proper-param-types)
 以及
 [重写方法时，使用类型安全的参数](#use-proper-param-types)。
 
-<a id="covariant-keyword" aria-hidden="true"></a>
+<FragmentTarget id="covariant-keyword" />
+
 #### Covariant parameters
 
 Some (rarely used) coding patterns rely on tightening a type

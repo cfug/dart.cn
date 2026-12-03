@@ -726,7 +726,8 @@ analyzer:
     - test/_data/**
 ```
 
-<a id="suppressing-rules-for-a-file"></a>
+<FragmentTarget id="suppressing-rules-for-a-file" />
+
 ### Suppressing diagnostics for a file
 
 ### 对单个文件忽略诊断
@@ -774,7 +775,8 @@ Support for the `type=lint` specifier was added in Dart 2.15.
 
 :::
 
-<a id="suppressing-rules-for-a-line-of-code"></a>
+<FragmentTarget id="suppressing-rules-for-a-line-of-code" />
+
 ### Suppressing diagnostics for a line of code
 
 ### 对一行代码忽略诊断
@@ -977,15 +979,15 @@ Use the following resources to learn more about static analysis in Dart:
 * [analyzer package]({{site.pub-pkg}}/analyzer)
 * [Troubleshoot analyzer performance][]
 
-[invalid_null_aware_operator]: /tools/diagnostic-messages#invalid_null_aware_operator
-[analyzer diagnostics]: /tools/diagnostic-messages
+[invalid_null_aware_operator]: /tools/diagnostics/invalid_null_aware_operator
+[analyzer diagnostics]: /tools/diagnostics
 [change the severity of rules]: #changing-the-severity-of-rules
-[diagnostics]: /tools/diagnostic-messages
-[invalid_assignment]: /tools/diagnostic-messages#invalid_assignment
+[diagnostics]: /tools/diagnostics
+[invalid_assignment]: /tools/diagnostics/invalid_assignment
 [language version]: /language/versioning
 [linter rules]: /tools/linter-rules
 [type-system]: /language/type-system
-[dead_code]: /tools/diagnostic-messages#dead_code
+[dead_code]: /tools/diagnostics/dead_code
 [disable individual rules]: #disabling-individual-rules
 [Effective Dart]: /effective-dart
 [`dart format`]: /tools/dart-format

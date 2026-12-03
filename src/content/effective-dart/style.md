@@ -144,7 +144,8 @@ extension SmartIterable<T> on Iterable<T> {
 
 [extensions]: /language/extension-methods
 
-<a id="do-name-libraries-and-source-files-using-lowercase_with_underscores"></a>
+<FragmentTarget id="do-name-libraries-and-source-files-using-lowercase_with_underscores" />
+
 ### DO name packages, directories, and source files using `lowercase_with_underscores` {:#do-name-packages-and-file-system-entities-using-lowercase-with-underscores}
 
 ### **要** 在`库`，`package`，`文件夹`，`源文件` 中使用 `lowercase_with_underscores` 方式命名
@@ -378,7 +379,7 @@ var tvSet = Television();
 var mrRogers = 'hello, neighbor';
 ```
 
-<a id="prefer-using-_-__-etc-for-unused-callback-parameters" aria-hidden="true"></a>
+<FragmentTarget id="prefer-using-_-__-etc-for-unused-callback-parameters" />
 
 ### PREFER using wildcards for unused callback parameters
 
@@ -643,7 +644,8 @@ to produce beautiful code.
 在工作中应该把 `dart format` 看做一个合作伙伴，
 在代码的编写和迭代过程中互相协作输出优质的代码。
 
-<a id="avoid-lines-longer-than-80-characters"></a>
+<FragmentTarget id="avoid-lines-longer-than-80-characters" />
+
 ### PREFER lines 80 characters or fewer
 
 ### **推荐** 单行少于 80 个字符。
@@ -694,7 +696,8 @@ shorter ones can alter the program.
 
 [configure]: /tools/dart-format#page-width
 
-<a id="do-use-curly-braces-for-all-flow-control-structures"></a>
+<FragmentTarget id="do-use-curly-braces-for-all-flow-control-structures" />
+
 ### DO use curly braces for all flow control statements
 
 ### **要** 对所有流控制结构使用花括号。

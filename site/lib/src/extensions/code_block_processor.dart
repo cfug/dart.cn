@@ -10,12 +10,10 @@ import 'package:jaspr/jaspr.dart' as jaspr;
 import 'package:jaspr_content/jaspr_content.dart';
 import 'package:meta/meta.dart';
 import 'package:opal/opal.dart' as opal;
-
-import '../components/common/wrapped_code_block.dart';
-import '../components/dartpad/dartpad_injector.dart';
-import '../highlight/theme/dark.dart';
-import '../highlight/theme/light.dart';
-import '../highlight/token_renderer.dart' as highlighter;
+import 'package:site_shared/components/common/wrapped_code_block.dart';
+import 'package:site_shared/components/dartpad/dartpad_injector.dart';
+import 'package:site_shared/highlight.dart';
+import 'package:site_shared/highlight.dart' as highlighter;
 
 final class CodeBlockProcessor implements PageExtension {
   static final opal.LanguageRegistry _languageRegistry =
@@ -57,7 +55,7 @@ final class CodeBlockProcessor implements PageExtension {
                 content: lines.join('\n'),
                 title: title ?? 'Runnable Dart example',
                 theme: metadata['theme'],
-                height: metadata['height'],
+                height: _parseDartPadHeight(metadata['height']),
                 runAutomatically: metadata['run'] == 'true',
               ),
             );
@@ -596,6 +594,27 @@ Set<int> _parseNumbersAndRanges(String? input) {
   }
 
   return combinedNumbers;
+}
+
+/// Returns the DartPad height in pixels specified by [rawHeight],
+/// or the default height if [rawHeight] is `null`.
+///
+/// Throws an [ArgumentError] if [rawHeight] isn't a positive whole number.
+int _parseDartPadHeight(String? rawHeight) {
+  const defaultDartPadHeight = 400;
+  if (rawHeight == null) return defaultDartPadHeight;
+
+  final pixels = int.tryParse(rawHeight);
+  if (pixels == null || pixels <= 0) {
+    throw ArgumentError.value(
+      rawHeight,
+      'height',
+      'DartPad heights must be a positive whole number of pixels, '
+          'such as "520"',
+    );
+  }
+
+  return pixels;
 }
 
 /// Matches a key-value attribute pair, similar to HTML elements.

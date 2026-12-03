@@ -198,7 +198,7 @@ Using a verified publisher has the following advantages:
   你可以避免让 pub.dev 展示你的个人邮箱，pub.dev 将展示发布者域名和联系地址作为代替。
 
 * The pub.dev site displays a verified publisher badge
-  <img src="/assets/img/verified-publisher.svg" class="text-icon" alt="pub.dev verified publisher logo">
+  <img src="/assets/img/verified-publisher.svg" class="text-icon" width="20" height="20" alt="pub.dev verified publisher logo">
   next to your package name on search pages and individual package pages.
 
   一个已验证发布者徽章
@@ -581,7 +581,7 @@ It lists the stable version as `1.6.0` and the preview version as `2.0.0`.
 当这个 package 发布到 pub.dev 上时，会被标记为预览版，如下图所示，
 `1.6.0` 是正式版而 `2.0.0` 是预览版。
 
-![Illustration of a preview version](/assets/img/tools/pub/preview-version.png){:width="600px"}
+![Illustration of a preview version](/assets/img/tools/pub/preview-version.png){:width="600" height="178"}
 
 When Dart releases the stable version of `3.0.0`,
 pub.dev updates the package listing to display

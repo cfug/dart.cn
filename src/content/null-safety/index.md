@@ -19,8 +19,8 @@ of potentially `null` values at edit time,
 turning what would be **runtime errors** in other languages
 into **analysis errors** you can fix before deploying.
 
-<a id="creating-variables" aria-hidden="true"></a>
-<a id="introduction-through-examples" aria-hidden="true"></a>
+<FragmentTarget id="creating-variables" />
+<FragmentTarget id="introduction-through-examples" />
 
 ## Examples
 
@@ -81,9 +81,9 @@ fewer bugs, smaller binaries, and faster execution.
 
 综合来看，这些原则带来了更少的错误、更精简的体积以及更快的运行速度。
 
-<a id="dart-3-and-null-safety" aria-hidden="true"></a>
-<a id="enable-null-safety" aria-hidden="true"></a>
-<a id="where-to-learn-more" aria-hidden="true"></a>
+<FragmentTarget id="dart-3-and-null-safety" />
+<FragmentTarget id="enable-null-safety" />
+<FragmentTarget id="where-to-learn-more" />
 
 ## Historical migration resources {:#migrate}
 

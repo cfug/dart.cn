@@ -65,7 +65,8 @@ Pub 的命令可以分为以下几类：
   [部署 Package 和应用](#deploying-packages-and-apps)
 
 
-<a id="managing-apps"></a>
+<FragmentTarget id="managing-apps" />
+
 ### Managing package dependencies
 
 ### 管理 Package 的依赖关系
