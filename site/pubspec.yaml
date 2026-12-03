@@ -31,7 +31,7 @@ dependencies:
   pub_semver: ^2.2.1
   site_shared:
     git:
-      url: https://github.com/AmosHuKe/flutter.cn
+      url: https://github.com/cfug/flutter.cn
       path: packages/site_shared
       ref: b2c0df4cf35e96623f693d7de5f0a2fb88d497e8
   universal_web: ^1.1.1+2
