@@ -64,7 +64,8 @@ except for VM libraries such as `dart:io`.
 体验 Dart 语言功能的在线工具。
 它支持 Dart 的核心库，但不支持类似 dart:io 这样的 VM 库。
 
-<a id="ides-and-editors"></a>
+<FragmentTarget id="ides-and-editors" />
+
 ### IDEs and editors {:#editors}
 
 ### IDE 和编辑器

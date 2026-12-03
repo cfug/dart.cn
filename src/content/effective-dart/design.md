@@ -460,7 +460,7 @@ do it.
 并且性能和健壮性是随时间经常改变的。
 大多数情况下，根据成员为调用者做了“什么”来命名，而不是“如何”做。
 
-<a id="avoid-starting-a-method-name-with-get" aria-hidden="true"></a>
+<FragmentTarget id="avoid-starting-a-method-name-with-get" />
 
 ### AVOID starting a function or method name with `get`
 
@@ -894,7 +894,7 @@ Otherwise, later changes to it may break your code.
 提供一个显示命名，如 `IterableBase`。如果该类的作者不这样做，最好假设你*不*能够继承这个类。
 否则，后续对它的修改可能会破坏你的代码。
 
-<a id="do-document-if-your-class-supports-being-extended" aria-hidden="true"></a>
+<FragmentTarget id="do-document-if-your-class-supports-being-extended" />
 
 ### DO use class modifiers to control if your class can be extended
 
@@ -950,7 +950,7 @@ intend, and they may break your code without realizing it.
 为了给你的类的开发人员提供更多的余地，避免实现隐式接口，除非那些类明确需要实现。否则，
 你可能会引入开发者没有预料到的耦合情况，这样可能会在没有意识到的情况下破坏你的代码。
 
-<a id="do-document-if-your-class-supports-being-used-as-an-interface" aria-hidden="true"></a>
+<FragmentTarget id="do-document-if-your-class-supports-being-used-as-an-interface" />
 
 ### DO use class modifiers to control if your class can be an interface
 
@@ -969,8 +969,8 @@ unintended implementation issues.
 但开发者仍可能遇到未遵循使用这些修饰符的情况。
 在这种情况下，请注意意外的实现问题。
 
-<a id="do-use-mixin-to-define-a-mixin-type" aria-hidden="true"></a>
-<a id="avoid-mixing-in-a-class-that-isnt-intended-to-be-a-mixin" aria-hidden="true"></a>
+<FragmentTarget id="do-use-mixin-to-define-a-mixin-type" />
+<FragmentTarget id="avoid-mixing-in-a-class-that-isnt-intended-to-be-a-mixin" />
 
 ### PREFER defining a pure `mixin` or pure `class` to a `mixin class`
 

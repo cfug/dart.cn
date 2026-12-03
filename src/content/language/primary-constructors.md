@@ -96,7 +96,7 @@ For code examples and migration guidance, see
 [Parameter modifier restrictions](#parameter-modifier-restrictions).
 :::
 
-<a id="primary-initializer-scope" aria-hidden="true"></a>
+<FragmentTarget id="primary-initializer-scope" />
 
 ## Primary constructor scopes
 
@@ -310,7 +310,7 @@ declaring fields, parameters, and initializing them:
 enum Color(final String hex) {
   red('#FF0000'),
   green('#00FF00'),
-  blue('#0000FF');
+  blue('#0000FF'),
 }
 ```
 

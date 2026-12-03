@@ -25,6 +25,7 @@ final class DashFooter extends StatelessComponent {
                 src: '/assets/img/logo/logo-white-text.svg',
                 alt: 'Dart',
                 width: 164,
+                height: 51,
               ),
             ],
           ),
@@ -52,7 +53,7 @@ final class DashFooter extends StatelessComponent {
               target: Target.blank,
               attributes: {
                 'rel': 'noopener',
-                'title': 'Dart\'s Bluesky (Twitter) profile',
+                'title': 'Dart\'s Bluesky profile',
               },
               [
                 svg([
@@ -128,8 +129,7 @@ final class DashFooter extends StatelessComponent {
               ),
               .text(' | '),
               a(
-                href:
-                    'http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802029624',
+                href: 'http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802029624',
                 target: Target.blank,
                 [.text('京公网安备11010802029624号')],
               ),

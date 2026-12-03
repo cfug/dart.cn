@@ -43,7 +43,7 @@ It includes the following examples show how to use the `dart:ffi` library:
 来使用本指南中的示例。
 以下的示例将展示如何使用 `dart:ffi` 库：
 
-| <t>**Example**</t><t>示例</t>    |  <t>**Description**</t><t>描述</t>                                                      |
+| <t><strong>Example</strong></t><t><strong>示例</strong></t>    |  <t><strong>Description</strong></t><t><strong>描述</strong></t>                                                      |
 | --------------- | ------------------------------------------------------------------------------------------------------- |
 | [hello_world][] | How to call a C function with no arguments and no return value.                                         |
 | [hello_world][] | 如何调用无参数和返回值的 C 语言函数。                                                                      |
@@ -84,7 +84,7 @@ The `hello_world` example has the following files:
 
 `hello_world` 示例包含了以下文件：
 
-| <t>**Source file**</t><t>源文件</t> | <t>**Description**</t><t>描述</t>                                              |
+| <t>Source file</t><t>源文件</t> | <t>Description</t><t>描述</t>                                              |
 |------------------------------------|--------------------------------------------------------------------------------|
 | [`hello.dart`][]                   | A Dart file that uses the `hello_world()` function from a C library.           |
 | [`hello.dart`][]                   | 使用了 C 语言库中的 `hello_world()` 函数的文件。                                  |
@@ -441,7 +441,7 @@ and [`DefaultAsset`][].
 [`Native`]: {{site.dart-api}}/dart-ffi/Native-class.html
 [`DefaultAsset`]: {{site.dart-api}}/dart-ffi/DefaultAsset-class.html
 
-<a id="native-assets" aria-hidden="true"></a>
+<FragmentTarget id="native-assets" />
 
 ## Build and bundle native code {: #build-hooks }
 

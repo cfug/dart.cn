@@ -5,12 +5,11 @@
 import 'package:collection/collection.dart';
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
-
 import 'package:pub_semver/pub_semver.dart';
+import 'package:site_shared/components/common/button.dart';
 
 import '../../../models/changelog_model.dart';
 import '../../../util.dart';
-import '../../common/button.dart';
 import '../../common/client/filtering.dart';
 import '../../common/material_icon.dart';
 import 'breaking_changes_legend.dart';
@@ -109,6 +108,8 @@ class _ChangelogFiltersSidebarState extends State<ChangelogFiltersSidebar> {
                       ChangelogFiltersSidebar.filters.setTag(tag, checked),
                   labelProvider: (tag) => tag.label,
                   idProvider: (tag) => tag.id,
+                  countProvider: (tag) =>
+                      ChangelogFiltersSidebar.filters.tagCounts[tag] ?? 0,
                 ),
                 CheckboxFilterGroup<String>(
                   title: 'Area',
@@ -120,6 +121,8 @@ class _ChangelogFiltersSidebarState extends State<ChangelogFiltersSidebar> {
                       ChangelogFiltersSidebar.filters.setArea(area, checked),
                   labelProvider: (area) => area,
                   idProvider: (area) => 'area-${slugify(area)}',
+                  countProvider: (area) =>
+                      ChangelogFiltersSidebar.filters.areaCounts[area] ?? 0,
                 ),
                 div([
                   const h4([.text('Version')]),
@@ -180,6 +183,11 @@ class _ChangelogFiltersSidebarState extends State<ChangelogFiltersSidebar> {
           ),
         ]),
       ]),
+      const label(
+        classes: 'filter-backdrop',
+        attributes: {'for': 'open-filter-toggle', 'aria-hidden': 'true'},
+        [],
+      ),
       BreakingChangesLegend(
         visible: _showLegend,
         onClose: () => setState(() => _showLegend = false),

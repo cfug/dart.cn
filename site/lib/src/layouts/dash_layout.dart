@@ -7,14 +7,14 @@ import 'dart:convert';
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
+import 'package:site_shared/server_util.dart';
 
-// import '../components/common/client/cookie_notice.dart';
 import '../components/layout/banner.dart';
 import '../components/layout/footer.dart';
 import '../components/layout/header.dart';
 import '../components/layout/sidenav.dart';
 import '../models/sidenav_model.dart';
-import '../style_hash.dart';
+import '../pages/markdown.dart';
 import '../util.dart';
 
 /// The base Jaspr Content layout for wrapping site content.
@@ -27,6 +27,9 @@ abstract class DashLayout extends PageLayoutBase {
   List<String> get defaultBodyClasses => [];
 
   String get defaultSidenav => 'default';
+
+  /// Font stylesheets this layout needs in addition to the shared site fonts.
+  List<String> get additionalFontStylesheetUrls => const [];
 
   /// Returns page-specific URLs to eagerly speculate on, in addition to
   /// the document-level rules that match all internal links.
@@ -58,8 +61,18 @@ abstract class DashLayout extends PageLayoutBase {
         ? '$pageTitle | $titleBase'
         : pageTitle;
 
-    final canonicalUrl = pageData['canonical'] as String?;
-    final socialPageUrl = _absoluteUrl(siteBaseUrl, canonicalUrl ?? page.url);
+    final noIndexValue = pageData['noindex'];
+    final noIndex = noIndexValue == true || noIndexValue == 'true';
+    final pageUrl = _absoluteUrl(siteBaseUrl, page.url);
+    final canonicalUrl = switch (pageData['canonical']) {
+      false || 'false' => null,
+      final String url when url.trim().isNotEmpty => _absoluteUrl(
+        siteBaseUrl,
+        url.trim(),
+      ),
+      _ => noIndex ? null : pageUrl,
+    };
+    final socialPageUrl = canonicalUrl ?? pageUrl;
     final socialImageUrl = _absoluteUrl(
       siteBaseUrl,
       socialImage ?? '/assets/img/logo/dart-logo-for-shares.png',
@@ -72,11 +85,24 @@ abstract class DashLayout extends PageLayoutBase {
       Component.element(tag: 'title', children: [Component.text(windowTitle)]),
       meta(name: 'description', content: pageDescription),
 
-      if (pageData['noindex'] case final noIndex?
-          when noIndex == true || noIndex == 'true')
-        const meta(name: 'robots', content: 'noindex'),
+      if (noIndex) const meta(name: 'robots', content: 'noindex'),
       if (canonicalUrl case final canonicalUrl?)
         link(rel: 'canonical', href: canonicalUrl),
+      if (canonicalMarkdownOutput.routeForPage(page) case final markdownRoute?)
+        link(
+          rel: 'alternate',
+          type: 'text/markdown',
+          href: markdownRoute,
+          attributes: const {'title': 'Markdown'},
+        ),
+      if (pageData['alternateJson'] case final String alternateJson
+          when alternateJson.trim().isNotEmpty)
+        link(
+          rel: 'alternate',
+          type: 'application/json',
+          href: alternateJson.trim(),
+          attributes: const {'title': 'JSON'},
+        ),
       if (pageData['redirectTo'] case final String redirectTo
           when redirectTo.isNotEmpty)
         RawText('<script>window.location.replace("$redirectTo");</script>'),
@@ -103,6 +129,11 @@ abstract class DashLayout extends PageLayoutBase {
         rel: 'apple-touch-icon',
         href: '/assets/img/touch-icon-ipad-retina.png',
         attributes: {'sizes': '167x167'},
+      ),
+      const link(
+        rel: 'describedby',
+        type: 'text/plain',
+        href: '/llms.txt',
       ),
 
       meta(
@@ -139,6 +170,7 @@ abstract class DashLayout extends PageLayoutBase {
         href: 'https://fonts.gstatic.cn',
         attributes: {'crossorigin': ''},
       ),
+      const link(rel: 'preconnect', href: 'https://www.gstatic.cn'),
 
       // Set up site fonts and icons.
       const link(
@@ -152,48 +184,41 @@ abstract class DashLayout extends PageLayoutBase {
         /// '&display=swap'
         href: '/assets/fonts/google-sans-flex/fonts.css',
       ),
-
+      for (final url in additionalFontStylesheetUrls)
+        link(rel: 'stylesheet', href: url),
       const link(
         rel: 'stylesheet',
-
-        /// docs.flutter.cn
-        ///
-        /// 'https://fonts.googleapis.com/css2?'
-        /// 'family=Google+Sans+Flex:opsz,wght@6..72,400..700'
-        /// '&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700'
-        /// '&display=swap'
-        href: '/assets/fonts/google-sans-code/fonts.css',
-      ),
-
-      const link(
-        rel: 'stylesheet',
-
-        /// docs.flutter.cn
-        ///
-        /// 'https://fonts.googleapis.com/css2?'
-        /// 'family=Roboto+Serif:ital,opsz,wght@'
-        /// '0,8..72,400..700;1,8..72,400..700'
-        /// '&display=swap'
-        href: '/assets/fonts/roboto-serif/fonts.css',
-      ),
-
-      const link(
-        rel: 'stylesheet',
-
-        /// docs.flutter.cn
-        ///
-        /// 'https://fonts.googleapis.com/css2?'
-        /// 'family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@'
-        /// '24,400,0..1,0'
+        // href:
+        //     'https://fonts.googleapis.com/css2?'
+        //     'family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@'
+        //     '24,400,0..1,0'
+        //     '&display=block',
         href: '/assets/fonts/material-symbols-outlined/fonts.css',
       ),
 
+      // Load the managed cookie banner styles before our theme overrides.
+      // const link(
+      //   rel: 'stylesheet',
+      //   href:
+      //       'https://www.gstatic.cn/glue/cookienotificationbar/'
+      //       'cookienotificationbar.min.css',
+      // ),
       link(
         rel: 'stylesheet',
-        href:
-            '/assets/css/main.css?'
-            'hash=${htmlEscape.convert(generatedStylesHash)}',
+        href: cacheBustedBuildAssetUrl('/assets/css/main.css'),
       ),
+      // The upstream cookie script manages
+      // regional visibility and dismissal persistence.
+      // const script(
+      //   src:
+      //       'https://www.gstatic.cn/glue/cookienotificationbar/'
+      //       'cookienotificationbar.min.js',
+      //   attributes: {
+      //     'defer': '',
+      //     'data-glue-cookie-notification-bar-category': '2B',
+      //     'data-glue-cookie-notification-bar-site-id': 'dart.dev',
+      //   },
+      // ),
 
       if (pageData['js'] case final List<Object?> jsList)
         for (final js in jsList)
@@ -294,7 +319,6 @@ if (storedTheme === 'auto-mode') {
           attributes: {'tabindex': '1'},
           [.text('跳转至正文')],
         ),
-        // CookieNotice(alwaysDarkMode: name == 'homepage'),
         const DashHeader(),
         div(id: 'site-below-header', [
           div(id: 'site-main-row', [

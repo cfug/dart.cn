@@ -7,10 +7,12 @@ import 'package:args/command_runner.dart';
 import 'src/commands/analyze_dart.dart';
 import 'src/commands/build.dart';
 import 'src/commands/check_all.dart';
+import 'src/commands/check_changelog.dart';
 import 'src/commands/check_link_references.dart';
 import 'src/commands/check_links.dart';
 import 'src/commands/check_markdown.dart';
 import 'src/commands/check_site_variable.dart';
+import 'src/commands/check_tutorial_code.dart';
 import 'src/commands/clean.dart';
 import 'src/commands/format_dart.dart';
 import 'src/commands/freshness.dart';
@@ -35,8 +37,10 @@ final class DashSiteCommandRunner extends CommandRunner<int> {
       ) {
     addCommand(CheckLinksCommand());
     addCommand(CheckLinkReferencesCommand());
+    addCommand(CheckChangelogCommand());
     addCommand(CheckMarkdownCommand());
     addCommand(CheckSiteVariableCommand());
+    addCommand(CheckTutorialCodeCommand());
     addCommand(CleanSiteCommand());
     addCommand(VerifyFirebaseJsonCommand());
     addCommand(RefreshExcerptsCommand());
