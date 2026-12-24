@@ -172,7 +172,7 @@ In this document we only discuss streams that deliver at most one error.
 
 Stream 可以像提供数据事件那样提供错误事件。
 大多数 Stream 会在第一次错误出现后停止，
-但其也可以提供多次错误并可以在在出现错误后继续提供数据事件。
+但其也可以提供多次错误并可以在出现错误后继续提供数据事件。
 在本篇文档中我们只讨论 Stream 最多出现并提供一次错误事件的情况。
 
 When reading a stream using **await for**, the error is thrown by the
