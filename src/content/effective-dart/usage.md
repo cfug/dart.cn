@@ -940,7 +940,7 @@ Prefer any of these options instead:
     the elements in the collection, and you don't need the object to be backed
     by the original live object, convert it using `List.from()`.
 
-    **逼不得已进行 cast，请使用 `List.from()` 。**
+    **迫不得已进行 cast，请使用 `List.from()` 。**
     如果最终你会使用到集合中的大部分元素，并且不需要对象还原到原始的对象类型，
     使用 `List.from()` 来转换它。
 

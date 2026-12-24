@@ -747,7 +747,7 @@ to read properties of `button` if it isn't `null`:
 
 虽然它仍然在 `myObject` 上调用了 `someMethod`，
 但表达式的结果却**不是**该方法返回值，
-而是是 `myObject` 对象的引用！
+而是 `myObject` 对象的引用！
 使用级联，你可以将需要单独操作的语句链接在一起。
 例如，下方的代码使用了空判断调用符 (`?.`) 在 `button` 不为 `null` 时获取属性：
 

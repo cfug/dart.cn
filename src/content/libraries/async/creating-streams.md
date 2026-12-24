@@ -531,7 +531,7 @@ and it then empties its buffer when the stream becomes unpaused.
 
 当五秒钟的暂停时间结束时，在此期间生成的事件将同时被输出。
 出现这种状况的原因是因为生成 Stream 的源没有遵循暂停规则，
-因此其会持续不断地向向 Stream 中添加事件。
+因此其会持续不断地向 Stream 中添加事件。
 进而导致 Stream 缓存事件，
 然后，当 Stream 从暂停中恢复时，它会清空并输出其缓存。
 

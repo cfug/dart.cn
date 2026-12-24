@@ -669,7 +669,7 @@ prevent a name collision?" If not, consider omitting it.
 如果你真的发现你需要的文字长度超过了 80 个字符，
 根据我们的经验，你的代码很可能过于冗长，
 而且有方式可以让它更紧凑。
-最常见的的一种情况就是使用 `VeryLongCamelCaseClassNames` （非常长的类名字和变量名字）。
+最常见的一种情况就是使用 `VeryLongCamelCaseClassNames` （非常长的类名字和变量名字）。
 当遇到这种情况时，请自问一下：“那个类型名称中的每个单词都会告诉我一些关键的内容或阻止名称冲突吗？”，
 如果不是，考虑删除它。
 
