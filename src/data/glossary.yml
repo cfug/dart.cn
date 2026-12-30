@@ -18,21 +18,33 @@
     - "deployment"
       
 - term: "Application package"
+  # short_description: |-
+  #   A Dart package that contains a runnable application.
   short_description: |-
-    A Dart package that contains a runnable application.
+    应用程序 package 包含可以直接运行的 Dart 应用。
+  # long_description: |-
+  #   An _application package_ is a Dart package that
+  #   contains a program or app with a [main entrypoint](#entrypoint).
+  #   Meant to be run directly, either on the command line, in a browser,
+  #   or by another embedder, such as provided by Flutter.
+  #
+  #   Application packages can have [dependencies][] on other [packages][],
+  #   but are never depended on themselves.
+  #   Unlike regular packages, they are not intended to be shared.
+  #
+  #   Application packages should check their [lockfiles][] into source control,
+  #   so that everyone working on the application and every location the
+  #   application is deployed has a consistent set of dependencies.
   long_description: |-
-    An _application package_ is a Dart package that
-    contains a program or app with a [main entrypoint](#entrypoint).
-    Meant to be run directly, either on the command line, in a browser,
-    or by another embedder, such as provided by Flutter.
+    *应用程序 package* 包含一个可直接运行的程序或应用，
+    其[程序入口](#entrypoint)是包含 `main()` 函数的 Dart 库。
+    你可以直接在命令行或浏览器中运行它，也可以通过 Flutter 等框架提供的嵌入器运行它。
 
-    Application packages can have [dependencies][] on other [packages][],
-    but are never depended on themselves.
-    Unlike regular packages, they are not intended to be shared.
+    应用程序 package 可以[依赖][dependencies]其他 [package][packages]，
+    但其他 package 不会依赖它。这类 package 不供其他项目复用。
 
-    Application packages should check their [lockfiles][] into source control,
-    so that everyone working on the application and every location the
-    application is deployed has a consistent set of dependencies.
+    应将应用程序 package 的[锁文件][lockfiles]提交到版本控制系统，
+    确保所有开发者和各个部署环境使用的依赖及其版本都一致。
 
     [main entrypoint]: #entrypoint
     [dependencies]: #dependency
@@ -40,15 +52,19 @@
     [lockfiles]: #lockfile
     [version constraints]: #version-constraint
   related_links:
-    - text: "Package layout"
+    # - text: "Package layout"
+    - text: "Package 的文件结构"
       link: "/tools/pub/package-layout"
       type: "doc"
-    - text: "Pub versioning philosophy"
+    # - text: "Pub versioning philosophy"
+    - text: "pub 的版本管理原则"
       link: "/tools/pub/versioning"
       type: "doc"
   labels:
     - "pub"
     - "packages"
+  alternate:
+    - "应用程序 package"
 
 - term: "Assist"
   short_description: |-
@@ -473,25 +489,36 @@
     - "Implicit const"
 
 - term: "Dart SDK constraint"
+  # short_description: |-
+  #   The versions of Dart that a package supports.
   short_description: |-
-    The versions of Dart that a package supports.
+    Dart SDK 版本约束指定了 package 支持的 Dart SDK 版本范围。
+  # long_description: |-
+  #   The range of Dart SDK versions that a package itself declares it supports.
+  #   An SDK constraint is specified using normal [version constraint][] syntax,
+  #   but in a special `environment` section [in the pubspec][].
   long_description: |-
-    The range of Dart SDK versions that a package itself declares it supports.
-    An SDK constraint is specified using normal [version constraint][] syntax,
-    but in a special `environment` section [in the pubspec][].
+    要声明 package 支持的 Dart SDK 版本范围，
+    请在 [pubspec 文件][in the pubspec]的 `environment` 下设置 `sdk` 字段。
+    该字段使用常规的[版本约束][version constraint]语法。
 
     [version constraint]: #version-constraint
     [in the pubspec]: /tools/pub/pubspec#sdk-constraints
   related_links:
-    - text: "SDK constraints in the pubspec"
+    # - text: "SDK constraints in the pubspec"
+    - text: "pubspec 文件中的 SDK 约束"
       link: "/tools/pub/pubspec#sdk-constraints"
       type: "doc"
-    - text: "Language versions"
+    # - text: "Language versions"
+    - text: "Dart 语言版本"
       link: "/language/versioning"
       type: "doc"
   labels:
     - "pub"
     - "packages"
+  alternate:
+    - "Dart SDK 版本约束"
+    - "SDK 版本约束"
 
 - term: "Definite assignment"
   short_description: |-
@@ -598,31 +625,43 @@
     - "understanding diagnostics"
 
 - term: "Dependency"
+  # short_description: |-
+  #   A Dart package that a package relies on.
   short_description: |-
-    A Dart package that a package relies on.
+    依赖是指一个 Dart package 需要用到的其他 package。
+  # long_description: |-
+  #   A dependency is any other Dart [package][] that a package relies on.
+  #   If your package wants to import code from some other package,
+  #   that package must be a dependency of yours first.
+  #   Dependencies are specified in your package's [pubspec][] file
+  #   with the syntax described in [Package dependencies][].
+  #
+  #   To view the dependencies used by a package, use [`pub deps`][].
   long_description: |-
-    A dependency is any other Dart [package][] that a package relies on.
-    If your package wants to import code from some other package,
-    that package must be a dependency of yours first.
-    Dependencies are specified in your package's [pubspec][] file
-    with the syntax described in [Package dependencies][].
+    一个 Dart [package][] 用到的其他 package 都是它的依赖。
+    要导入另一个 package 的代码，你需要先在自己的 [pubspec][] 文件中将它声明为依赖。
+    具体语法请参阅 [Package 依赖][Package dependencies]。
 
-    To view the dependencies used by a package, use [`pub deps`][].
+    要查看一个 package 使用了哪些依赖，可以运行 [`dart pub deps`][`pub deps`]。
 
     [package]: #package
     [pubspec]: /tools/pub/pubspec
     [Package dependencies]: /tools/pub/dependencies
     [`pub deps`]: /tools/pub/cmd/pub-deps
   related_links:
-    - text: "Package dependencies"
+    # - text: "Package dependencies"
+    - text: "Package 依赖"
       link: "/tools/pub/dependencies"
       type: "doc"
-    - text: "pub deps"
+    # - text: "pub deps"
+    - text: "dart pub deps"
       link: "/tools/pub/cmd/pub-deps"
       type: "doc"
   labels:
     - "pub"
     - "packages"
+  alternate:
+    - "依赖"
 
 - term: "Dependency graph"
   short_description: |-
@@ -669,25 +708,37 @@
     - "Module dependency graph"
 
 - term: "Dependency source"
+  # short_description: |-
+  #   A kind of place that pub can get packages from.
   short_description: |-
-    A kind of place that pub can get packages from.
+    依赖来源决定了 pub 以何种方式获取 package。
+  # long_description: |-
+  #   A type of repository or location that pub can retrieve packages from.
+  #   A source isn't a specific place like the pub.dev site or a specific git URL.
+  #   Each source describes a general procedure for accessing a package.
+  #
+  #   As an example, _git_ is one of the supported dependency source.
+  #   The git source knows how to download packages given a git URL.
+  #   Several different [supported sources][] are available.
   long_description: |-
-    A type of repository or location that pub can retrieve packages from.
-    A source isn't a specific place like the pub.dev site or a specific git URL.
-    Each source describes a general procedure for accessing a package.
+    依赖来源指明了 pub 从哪类仓库或位置获取 package。
+    每种来源都规定了一套获取 package 的通用方法。
+    pub.dev 网站或某个 Git 仓库的 URL 则指明了 package 的具体位置。
 
-    As an example, _git_ is one of the supported dependency source.
-    The git source knows how to download packages given a git URL.
-    Several different [supported sources][] are available.
+    例如，*Git* 是 pub [支持的几种依赖来源][supported sources]之一。
+    选择 Git 作为来源时，pub 会根据你提供的 Git URL 下载 package。
 
     [supported sources]: /tools/pub/dependencies#dependency-sources
   related_links:
-    - text: "Dependency sources"
+    # - text: "Dependency sources"
+    - text: "依赖来源"
       link: "/tools/pub/dependencies#dependency-sources"
       type: "doc"
   labels:
     - "pub"
     - "packages"
+  alternate:
+    - "依赖来源"
 
 - term: "Dot shorthand"
   short_description: |-
@@ -731,28 +782,43 @@
     - "dot-shorthand"
 
 - term: "Entrypoint"
+  # short_description: |-
+  #   A Dart library that is directly invoked by a Dart implementation.
   short_description: |-
-    A Dart library that is directly invoked by a Dart implementation.
+    入口是 Dart 运行环境直接调用的库。
+  # long_description: |-
+  #   In the general context of Dart, an _entrypoint_ is
+  #   a Dart library that is directly invoked by a Dart implementation.
+  #   For example, when you pass a Dart library as a command-line argument to
+  #   the standalone Dart VM, that library is the entrypoint.
+  #   In other words, it's usually the `.dart` file that contains `main()`.
+  #
+  #   In the context of pub, an _entrypoint package_ or _root package_ is
+  #   the root of a dependency graph.
+  #   It will usually be an application.
+  #   When you run your app, it's the entrypoint package.
+  #   Every other package it depends on will not be an entrypoint in that context.
+  #
+  #   A package can be an entrypoint in some contexts and not in others.
+  #   Say your app uses a package `A`.
+  #   When you run your app, `A` is not the entrypoint package.
+  #   However, if you go over to `A` and execute its tests, in that context,
+  #   it _is_ the entrypoint since your app isn't involved.
   long_description: |-
-    In the general context of Dart, an _entrypoint_ is
-    a Dart library that is directly invoked by a Dart implementation.
-    For example, when you pass a Dart library as a command-line argument to
-    the standalone Dart VM, that library is the entrypoint.
-    In other words, it's usually the `.dart` file that contains `main()`.
+    在 Dart 中，*入口* 指运行环境（例如 Dart 虚拟机）直接调用的库。
+    使用独立的 Dart 虚拟机时，你通过命令行参数指定的 Dart 库就是入口。
+    它通常是包含 `main()` 函数的 `.dart` 文件。
 
-    In the context of pub, an _entrypoint package_ or _root package_ is
-    the root of a dependency graph.
-    It will usually be an application.
-    When you run your app, it's the entrypoint package.
-    Every other package it depends on will not be an entrypoint in that context.
+    在 pub 中，*入口 package* 又称*根 package*，是依赖图的根节点，通常是一个应用。
+    运行应用时，应用本身就是入口 package，它依赖的其他 package 都不是入口。
 
-    A package can be an entrypoint in some contexts and not in others.
-    Say your app uses a package `A`.
-    When you run your app, `A` is not the entrypoint package.
-    However, if you go over to `A` and execute its tests, in that context,
-    it _is_ the entrypoint since your app isn't involved.
+    同一个 package 在不同场景下可以充当入口，也可以作为依赖。
+    假设你的应用依赖 package `A`。运行应用时，`A` 不是入口 package。
+    如果你切换到 `A` 的目录，单独运行它的测试，此时应用不再参与其中，
+    `A` *就是*入口 package。
   related_links:
-    - text: "Entrypoint directory"
+    # - text: "Entrypoint directory"
+    - text: "入口目录"
       link: "#entrypoint-directory"
       type: "term"
   labels:
@@ -762,31 +828,44 @@
   alternate:
     - "Entry point"
     - "Main function"
+    - "入口"
 
 - term: "Entrypoint directory"
+  # short_description: |-
+  #   A directory that contains Dart entrypoints.
   short_description: |-
-    A directory that contains Dart entrypoints.
+    入口目录是 Dart package 中可以存放程序入口的目录。
+  # long_description: |-
+  #   An _entrypoint directory_ is a directory inside your Dart [package][] that
+  #   is allowed to contain [Dart entrypoints][].
+  #
+  #   Pub has a list of these directories: `benchmark`, `bin`, `example`,
+  #   `test`, `tool`, and `web` (and `lib`, for [Flutter apps][]).
+  #   Any subdirectories of those (except `bin`) can also contain entrypoints.
   long_description: |-
-    An _entrypoint directory_ is a directory inside your Dart [package][] that
-    is allowed to contain [Dart entrypoints][].
+    在 Dart [package][] 中，允许存放 [Dart 程序入口][Dart entrypoints]的目录称为*入口目录*。
 
-    Pub has a list of these directories: `benchmark`, `bin`, `example`,
-    `test`, `tool`, and `web` (and `lib`, for [Flutter apps][]).
-    Any subdirectories of those (except `bin`) can also contain entrypoints.
+    pub 允许在 `benchmark`、`bin`、`example`、`test`、`tool` 和 `web` 目录中存放程序入口。
+    对于 [Flutter 应用][Flutter apps]，还包括 `lib`。
+    除 `bin` 外，这些目录的子目录也可以存放程序入口。
 
     [package]: #package
     [Dart entrypoints]: #entrypoint
     [Flutter apps]: https://docs.flutter.cn/packages-and-plugins/developing-packages
   related_links:
-    - text: "Entrypoint"
+    # - text: "Entrypoint"
+    - text: "入口"
       link: "#entrypoint"
       type: "term"
-    - text: "Flutter packages and plugins"
+    # - text: "Flutter packages and plugins"
+    - text: "Flutter package 和插件"
       link: "https://docs.flutter.cn/packages-and-plugins/developing-packages"
       type: "doc"
   labels:
     - "pub"
     - "packages"
+  alternate:
+    - "入口目录"
 
 - term: "Extension type"
   short_description: |-
@@ -874,23 +953,31 @@
     - "Heaps"
 
 - term: "Immediate dependency"
+  # short_description: |-
+  #   A dependency that a Dart package directly uses.
   short_description: |-
-    A dependency that a Dart package directly uses.
+    直接依赖是 Dart package 直接使用的其他 package。
+  # long_description: |-
+  #   An immediate dependency is a [dependency][] that a
+  #   package directly uses and declares itself.
+  #   The dependencies you list in your [`pubspec.yaml`][] file are
+  #   your package's immediate dependencies.
+  #   All other dependencies are [transitive dependencies][].
   long_description: |-
-    An immediate dependency is a [dependency][] that a
-    package directly uses and declares itself.
-    The dependencies you list in your [`pubspec.yaml`][] file are
-    your package's immediate dependencies.
-    All other dependencies are [transitive dependencies][].
+    直接依赖是 package 直接使用并自行声明的[依赖][dependency]。
+    你在 [`pubspec.yaml`][] 文件中列出的依赖都是这个 package 的直接依赖。
+    其余依赖都是[间接依赖][transitive dependencies]。
 
     [dependency]: #dependency
     [`pubspec.yaml`]: /tools/pub/pubspec
     [transitive dependencies]: #transitive-dependency
   related_links:
-    - text: "Package dependencies"
+    # - text: "Package dependencies"
+    - text: "Package 依赖"
       link: "/tools/pub/dependencies"
       type: "doc"
-    - text: "Transitive dependency"
+    # - text: "Transitive dependency"
+    - text: "间接依赖"
       link: "#transitive-dependency"
       type: "term"
   labels:
@@ -898,6 +985,7 @@
     - "packages"
   alternate:
     - "Direct dependency"
+    - "直接依赖"
 
 - term: "Immutable"
   short_description: |-
@@ -1371,27 +1459,44 @@
     - "encapsulation"
 
 - term: "Lockfile"
+  # short_description: |-
+  #   A file named pubspec.lock that specifies the versions of each dependency.
   short_description: |-
-    A file named pubspec.lock that specifies the versions of each dependency.
+    锁文件 pubspec.lock 记录了每个依赖的确切版本。
+  # long_description: |-
+  #   A file named `pubspec.lock` that specifies the
+  #   concrete versions and other identifying information for every
+  #   [immediate][] and [transitive][] dependency a package relies on.
+  #
+  #   Unlike the [pubspec][], which only lists immediate dependencies and
+  #   allows version ranges, the lockfile comprehensively pins down
+  #   the entire dependency graph to specific versions of packages.
+  #   A lockfile ensures that you can recreate the
+  #   exact configuration of packages used by an application.
+  #
+  #   The lockfile is generated automatically for you by pub when you run
+  #   [`pub get`][], [`pub upgrade`][], or [`pub downgrade`][].
+  #   Pub includes a [content hash][] for each dependency
+  #   to check against during future resolutions.
+  #
+  #   If your package is an [application package][],
+  #   you will typically check this into source control.
+  #   For regular (library) packages, you usually won't.
   long_description: |-
-    A file named `pubspec.lock` that specifies the
-    concrete versions and other identifying information for every
-    [immediate][] and [transitive][] dependency a package relies on.
+    锁文件 `pubspec.lock` 记录了一个 package 的所有[直接依赖][immediate]和[间接依赖][transitive]，
+    包括每个依赖的确切版本及其他标识信息。
 
-    Unlike the [pubspec][], which only lists immediate dependencies and
-    allows version ranges, the lockfile comprehensively pins down
-    the entire dependency graph to specific versions of packages.
-    A lockfile ensures that you can recreate the
-    exact configuration of packages used by an application.
+    [pubspec][] 只列出直接依赖，并且允许指定版本范围。
+    锁文件则固定了整个依赖图中每个 package 的具体版本。
+    有了锁文件，你就能重现应用所使用的整套 package 配置。
 
-    The lockfile is generated automatically for you by pub when you run
-    [`pub get`][], [`pub upgrade`][], or [`pub downgrade`][].
-    Pub includes a [content hash][] for each dependency
-    to check against during future resolutions.
+    运行 [`dart pub get`][`pub get`]、[`dart pub upgrade`][`pub upgrade`]
+    或 [`dart pub downgrade`][`pub downgrade`] 时，
+    pub 会自动生成锁文件，并在其中记录各个托管依赖的[内容哈希值][content hash]，
+    供下次解析依赖时核对。
 
-    If your package is an [application package][],
-    you will typically check this into source control.
-    For regular (library) packages, you usually won't.
+    对于[应用程序 package][application package]，通常应将锁文件提交到版本控制系统。
+    如果是供其他项目使用的库 package，通常无需提交锁文件。
 
     [immediate]: #immediate-dependency
     [transitive]: #transitive-dependency
@@ -1402,13 +1507,16 @@
     [application package]: #application-package
     [content hash]: #pub-content-hash
   related_links:
-    - text: "pub get"
+    # - text: "pub get"
+    - text: "dart pub get"
       link: "/tools/pub/cmd/pub-get"
       type: "doc"
-    - text: "pub upgrade"
+    # - text: "pub upgrade"
+    - text: "dart pub upgrade"
       link: "/tools/pub/cmd/pub-upgrade"
       type: "doc"
-    - text: "pub downgrade"
+    # - text: "pub downgrade"
+    - text: "dart pub downgrade"
       link: "/tools/pub/cmd/pub-downgrade"
       type: "doc"
   labels:
@@ -1416,6 +1524,7 @@
     - "packages"
   alternate:
     - "pubspec.lock"
+    - "锁文件"
 
 - term: "Obviously typed"
   short_description: |-
@@ -1560,36 +1669,57 @@
     - "understanding diagnostics"
 
 - term: "Package"
+  # short_description: |-
+  #   A directory with a collection of Dart libraries, resources,
+  #   and a pubspec.yaml file describing them.
   short_description: |-
-    A directory with a collection of Dart libraries, resources,
-    and a pubspec.yaml file describing them.
+    Dart package 是一个目录，其中包含 Dart 库、资源以及描述它们的 pubspec.yaml 文件。
+  # long_description: |-
+  #   A Dart _package_ is a collection of Dart [libraries][] and resources in
+  #   a directory, with a [`pubspec.yaml`][] file in the root of that directory.
+  #
+  #   Packages can have [dependencies][] on other packages
+  #   *and* can be dependencies themselves.
+  #   A package's `/lib` directory contains the [public libraries][] that
+  #   other packages can import and use.
+  #   They can also include scripts to be run directly.
+  #   A package that is not intended to be depended on by
+  #   other packages is an [application package][].
+  #   Shared packages are [published][] to pub.dev,
+  #   but you can also have non-published packages.
+  #
+  #   Don't check the [lockfile][] of a package into source control,
+  #   since libraries should support a range of dependency versions.
+  #   The [version constraints][] of a package's [immediate dependencies][] should
+  #   be as wide as possible while still ensuring that the dependencies will be
+  #   compatible with the versions that were tested against.
+  #
+  #   Since [semantic versioning][] requires that
+  #   libraries increment their major version numbers for
+  #   any backwards incompatible changes, packages will usually
+  #   require their dependencies' versions to be greater than or equal to
+  #   the versions that were tested and less than the next major version.
+  #   So if your library depended on the (fictional) `transmogrify` package and
+  #   you tested it at version `1.2.1`, your version constraint would be `^1.2.1`.
   long_description: |-
-    A Dart _package_ is a collection of Dart [libraries][] and resources in
-    a directory, with a [`pubspec.yaml`][] file in the root of that directory.
+    Dart *package* 将一组 Dart [库][libraries]和资源放在同一个目录下，
+    并在根目录中提供 [`pubspec.yaml`][] 文件来描述它们。
 
-    Packages can have [dependencies][] on other packages
-    *and* can be dependencies themselves.
-    A package's `/lib` directory contains the [public libraries][] that
-    other packages can import and use.
-    They can also include scripts to be run directly.
-    A package that is not intended to be depended on by
-    other packages is an [application package][].
-    Shared packages are [published][] to pub.dev,
-    but you can also have non-published packages.
+    package 可以[依赖][dependencies]其他 package，*也可以*成为其他 package 的依赖。
+    package 的 `/lib` 目录中存放着可供其他 package 导入和使用的[公共库][public libraries]。
+    除了库，package 还可以包含能直接运行的脚本。
+    如果一个 package 只用于直接运行，不打算供其他 package 依赖，
+    我们就称它为[应用程序 package][application package]。
+    你可以将 package [发布][published]到 pub.dev 与他人共享，也可以不发布。
 
-    Don't check the [lockfile][] of a package into source control,
-    since libraries should support a range of dependency versions.
-    The [version constraints][] of a package's [immediate dependencies][] should
-    be as wide as possible while still ensuring that the dependencies will be
-    compatible with the versions that were tested against.
+    库 package 应支持一定范围内的依赖版本，因此不要将它的[锁文件][lockfile]提交到版本控制系统。
+    为[直接依赖][immediate dependencies]设置[版本约束][version constraints]时，
+    只要能确保允许的版本与测试过的版本兼容，就应尽量放宽版本范围。
 
-    Since [semantic versioning][] requires that
-    libraries increment their major version numbers for
-    any backwards incompatible changes, packages will usually
-    require their dependencies' versions to be greater than or equal to
-    the versions that were tested and less than the next major version.
-    So if your library depended on the (fictional) `transmogrify` package and
-    you tested it at version `1.2.1`, your version constraint would be `^1.2.1`.
+    按照[语义化版本][semantic versioning]规范，库从 1.0.0 版起，每次引入不向后兼容的更改都需要递增主版本号。
+    因此，package 通常要求依赖版本大于或等于测试过的版本，且小于下一个主版本。
+    假设你的库依赖一个虚构的 package `transmogrify`，
+    并已使用它的 `1.2.1` 版通过测试，就可以将版本约束写为 `^1.2.1`。
 
     [libraries]: #library
     [`pubspec.yaml`]: /tools/pub/pubspec
@@ -1602,13 +1732,16 @@
     [immediate dependencies]: #immediate-dependency
     [semantic versioning]: https://semver.org/spec/v2.0.0-rc.1.html
   related_links:
-    - text: "How to use packages"
+    # - text: "How to use packages"
+    - text: "如何使用 package"
       link: "/tools/pub/packages"
       type: "doc"
-    - text: "The pubspec.yaml file"
+    # - text: "The pubspec.yaml file"
+    - text: "pubspec.yaml 文件"
       link: "/tools/pub/pubspec"
       type: "doc"
-    - text: "Publishing packages"
+    # - text: "Publishing packages"
+    - text: "发布 package"
       link: "/tools/pub/publishing"
       type: "doc"
   labels:
@@ -1616,23 +1749,33 @@
     - "packages"
   alternate:
     - "Library package"
+    - "软件包"
 
 - term: "Package uploader"
+  # short_description: |-
+  #   A pub.dev user who has administrative permissions for a package.
   short_description: |-
-    A pub.dev user who has administrative permissions for a package.
+    package 上传者是对某个 package 拥有管理权限的 pub.dev 用户。
+  # long_description: |-
+  #   A _package uploader_ is someone who has
+  #   administrative permissions for a package.
+  #   A package uploader can upload new versions of the package,
+  #   and they can also [add and remove other uploaders][] for that package.
+  #
+  #   If a package has a [verified publisher][],
+  #   then all members of the publisher can upload the package.
   long_description: |-
-    A _package uploader_ is someone who has
-    administrative permissions for a package.
-    A package uploader can upload new versions of the package,
-    and they can also [add and remove other uploaders][] for that package.
+    *package 上传者* 拥有相应 package 的管理权限，
+    可以上传该 package 的新版本，也可以[添加或移除其他上传者][add and remove other uploaders]。
 
-    If a package has a [verified publisher][],
-    then all members of the publisher can upload the package.
+    如果 package 归属于某个[已验证发布者][verified publisher]，
+    该发布者的所有成员都可以上传这个 package 的新版本。
 
     [add and remove other uploaders]: /tools/pub/publishing#uploaders
     [verified publisher]: #verified-publisher
   related_links:
-    - text: "Managing uploaders"
+    # - text: "Managing uploaders"
+    - text: "管理 package 上传者"
       link: "/tools/pub/publishing#uploaders"
       type: "doc"
   labels:
@@ -1640,6 +1783,7 @@
     - "packages"
   alternate:
     - "Uploader"
+    - "package 上传者"
 
 - term: "Part file"
   short_description: |-
@@ -1833,31 +1977,50 @@
     - "libraries"
 
 - term: "Pub content hash"
+  # short_description: |-
+  #   SHA256 hashes maintained by pub.dev to validate package integrity.
   short_description: |-
-    SHA256 hashes maintained by pub.dev to validate package integrity.
+    内容哈希值是 pub.dev 用于校验 package 完整性的 SHA-256 哈希值。
+  # long_description: |-
+  #   The pub.dev repository maintains a SHA256 _content hash_ of
+  #   each version of each package it hosts.
+  #   Pub clients use this hash to validate the integrity of downloaded packages,
+  #   and protect against changes on the source repository.
+  #
+  #   When `dart pub get` downloads a package,
+  #   it computes the hash of the downloaded archive.
+  #   The hash of each hosted dependency is stored with the
+  #   [resolution][] in the [lockfile][].
+  #
+  #   The pub client uses this content hash to verify that
+  #   running `dart pub get` again using the same lockfile,
+  #   potentially on a different computer, uses exactly the same packages.
+  #
+  #   If the locked hash doesn't match what's currently in the pub cache,
+  #   pub redownloads the archive. If it still doesn't match,
+  #   the lockfile updates and a warning is printed.
+  #
+  #   To make a discrepancy become an error instead of a warning,
+  #   use the [`--enforce-lockfile`][] option for `dart pub get`.
+  #   With this option, if pub can't find package archives with the same hashes,
+  #   dependency resolution fails and the lockfile isn't updated.
   long_description: |-
-    The pub.dev repository maintains a SHA256 _content hash_ of
-    each version of each package it hosts.
-    Pub clients use this hash to validate the integrity of downloaded packages,
-    and protect against changes on the source repository.
+    对于托管在 pub.dev 上的 package，每个版本都有一个由 pub.dev 维护的 SHA-256 *内容哈希值*。
+    pub 客户端用它来校验所下载的 package 是否完整，并检测源仓库中的内容是否发生了变化。
 
-    When `dart pub get` downloads a package,
-    it computes the hash of the downloaded archive.
-    The hash of each hosted dependency is stored with the
-    [resolution][] in the [lockfile][].
+    `dart pub get` 下载 package 时，会计算下载到的归档文件的哈希值。
+    pub 会将每个托管依赖的哈希值和[依赖解析结果][resolution]一起写入[锁文件][lockfile]。
 
-    The pub client uses this content hash to verify that
-    running `dart pub get` again using the same lockfile,
-    potentially on a different computer, uses exactly the same packages.
+    再次使用同一份锁文件运行 `dart pub get` 时，
+    即使换了一台计算机，pub 客户端也能通过内容哈希值确认获取的 package 与上次完全一致。
 
-    If the locked hash doesn't match what's currently in the pub cache,
-    pub redownloads the archive. If it still doesn't match,
-    the lockfile updates and a warning is printed.
+    如果 pub 缓存中的哈希值与锁文件中记录的值不符，pub 会重新下载归档文件。
+    如果两者仍不一致，pub 会更新锁文件并输出警告。
 
-    To make a discrepancy become an error instead of a warning,
-    use the [`--enforce-lockfile`][] option for `dart pub get`.
-    With this option, if pub can't find package archives with the same hashes,
-    dependency resolution fails and the lockfile isn't updated.
+    如果希望在哈希值不符时将警告升级为错误，
+    请在运行 `dart pub get` 时加上 [`--enforce-lockfile`][] 选项。
+    启用该选项后，如果 pub 找不到哈希值相符的 package 归档文件，
+    依赖解析就会失败，锁文件也不会更新。
 
     [resolution]: /tools/pub/cmd/pub-get
     [lockfile]: #lockfile
@@ -1869,32 +2032,50 @@
   labels:
     - "pub"
     - "security"
+  alternate:
+    - "pub 内容哈希值"
+    - "内容哈希值"
 
 - term: "Pub system cache"
+  # short_description: |-
+  #   A directory where pub stores downloaded remote packages.
   short_description: |-
-    A directory where pub stores downloaded remote packages.
+    pub 系统缓存是一个本地目录，用于存放从远程下载的 package。
+  # long_description: |-
+  #   When pub gets a remote package,
+  #   it downloads it into a single _pub system cache_ directory.
+  #   On macOS and Linux, this directory defaults to `~/.pub-cache`.
+  #   On Windows, the directory defaults to `%LOCALAPPDATA%\Pub\Cache`,
+  #   though its exact location might vary depending on the Windows version.
+  #   You can specify a different location using the
+  #   [`PUB_CACHE`][] environment variable.
+  #
+  #   Once packages are in the system cache,
+  #   pub creates a `package_config.json` file that maps each package
+  #   used by your application to the corresponding package in the cache.
+  #
+  #   You only have to download a given version of a package once
+  #   and can then reuse it in as many packages as you would like.
+  #   If you specify the `--offline` flag to use cached packages,
+  #   you can delete and regenerate your `package_config.json`
+  #   files without having to access the network.
   long_description: |-
-    When pub gets a remote package,
-    it downloads it into a single _pub system cache_ directory.
-    On macOS and Linux, this directory defaults to `~/.pub-cache`.
-    On Windows, the directory defaults to `%LOCALAPPDATA%\Pub\Cache`,
-    though its exact location might vary depending on the Windows version.
-    You can specify a different location using the
-    [`PUB_CACHE`][] environment variable.
+    pub 从远程获取 package 时，会将它们下载到同一个目录，这就是 *pub 系统缓存*。
+    在 macOS 和 Linux 上，默认目录是 `~/.pub-cache`。
+    在 Windows 上，默认目录是 `%LOCALAPPDATA%\Pub\Cache`，具体位置可能因 Windows 版本而异。
+    你可以通过 [`PUB_CACHE`][] 环境变量指定其他位置。
 
-    Once packages are in the system cache,
-    pub creates a `package_config.json` file that maps each package
-    used by your application to the corresponding package in the cache.
+    将 package 存入系统缓存后，pub 会创建 `package_config.json` 文件，
+    将应用使用的各个 package 映射到它们在缓存中的相应位置。
 
-    You only have to download a given version of a package once
-    and can then reuse it in as many packages as you would like.
-    If you specify the `--offline` flag to use cached packages,
-    you can delete and regenerate your `package_config.json`
-    files without having to access the network.
+    同一个 package 的同一版本只需下载一次，之后就可以在多个项目中复用。
+    如果使用 `--offline` 选项让 pub 从缓存中获取 package，
+    即使不联网，你也可以删除并重新生成 `package_config.json` 文件。
 
     [`PUB_CACHE`]: /tools/pub/environment-variables
   related_links:
-    - text: "Pub environment variables"
+    # - text: "Pub environment variables"
+    - text: "为 pub 命令配置环境变量"
       link: "/tools/pub/environment-variables"
       type: "doc"
   labels:
@@ -1902,21 +2083,33 @@
     - "packages"
   alternate:
     - "Pub cache"
+    - "pub 系统缓存"
+    - "系统缓存"
 
 - term: "Pub workspace"
+  # short_description: |-
+  #   A collection of packages that are developed together with
+  #   a shared resolution of their dependency constraints.
   short_description: |-
-    A collection of packages that are developed together with
-    a shared resolution of their dependency constraints.
+    pub 工作区将一组共同开发的 package 组织在一起，让它们共享同一份依赖解析结果。
+  # long_description: |-
+  #   A _pub workspace_ associated a collection of local packages that are
+  #   treated as a single unit during development, enabling
+  #   shared resolution of their dependency constraints.
+  #   Useful for developing in a monorepo.
+  #
+  #   The packages have shared `pubspec.lock` and
+  #   `.dart_tool/package_config.json` files in the workspace root directory.
   long_description: |-
-    A _pub workspace_ associated a collection of local packages that are
-    treated as a single unit during development, enabling
-    shared resolution of their dependency constraints.
-    Useful for developing in a monorepo.
+    *pub 工作区* 将一组本地 package 视为一个整体，
+    以便在开发时统一解析这些 package 的依赖约束。
+    这种方式尤其适合在单个代码仓库（monorepo）中同时开发多个 package。
 
-    The packages have shared `pubspec.lock` and
-    `.dart_tool/package_config.json` files in the workspace root directory.
+    工作区中的所有 package 共享工作区根目录下的
+    `pubspec.lock` 和 `.dart_tool/package_config.json` 文件。
   related_links:
-    - text: "Pub workspaces"
+    # - text: "Pub workspaces"
+    - text: "pub 工作区"
       link: "/tools/pub/workspaces"
       type: "doc"
   labels:
@@ -1924,6 +2117,8 @@
     - "packages"
   alternate:
     - "Workspace"
+    - "pub 工作区"
+    - "工作区"
 
 - term: "Quick fix"
   short_description: |-
@@ -2301,25 +2496,37 @@
     - "Super-initializer parameter"
 
 - term: "Transitive dependency"
+  # short_description: |-
+  #   A dependency that a package indirectly uses because
+  #   one of its dependencies requires it.
   short_description: |-
-    A dependency that a package indirectly uses because
-    one of its dependencies requires it.
+    间接依赖是由其他依赖引入的 package。
+  # long_description: |-
+  #   A _transitive dependency_ is a [dependency][] that a package indirectly uses
+  #   because one of its dependencies, or their dependencies, requires it.
+  #
+  #   If your package depends on A, which in turn depends on B which depends on C,
+  #   then A is an [immediate dependency][] and B and C are transitive ones.
   long_description: |-
-    A _transitive dependency_ is a [dependency][] that a package indirectly uses
-    because one of its dependencies, or their dependencies, requires it.
+    如果你的某个[依赖][dependency]还需要其他 package，
+    那么沿着这条依赖链间接引入的 package 就是你的*间接依赖*。
 
-    If your package depends on A, which in turn depends on B which depends on C,
-    then A is an [immediate dependency][] and B and C are transitive ones.
+    例如，假设你的 package 依赖 A，A 依赖 B，B 又依赖 C。
+    对你的 package 来说，A 是[直接依赖][immediate dependency]，B 和 C 都是间接依赖。
 
     [dependency]: #dependency
     [immediate dependency]: #immediate-dependency
   related_links:
-    - text: "Immediate dependency"
+    # - text: "Immediate dependency"
+    - text: "直接依赖"
       link: "#immediate-dependency"
       type: "term"
   labels:
     - "pub"
     - "packages"
+  alternate:
+    - "间接依赖"
+    - "传递依赖"
 
 - term: "Tree shaking"
   short_description: |-
@@ -2772,57 +2979,83 @@
     - "runZoned"
 
 - term: "Verified publisher"
+  # short_description: |-
+  #   A package publisher on the pub.dev site whose
+  #   identity has been verified by pub.dev.
   short_description: |-
-    A package publisher on the pub.dev site whose
-    identity has been verified by pub.dev.
+    已验证发布者是指通过了 pub.dev 域名所有权验证的 package 发布者。
+  # long_description: |-
+  #   A _verified publisher_ is a collection of one or more users who
+  #   are identified with a unique domain name.
+  #   The ownership of the domain name is verified by pub.dev,
+  #   such as for the [dart.dev publisher][] on pub.dev by the Dart team.
   long_description: |-
-    A _verified publisher_ is a collection of one or more users who
-    are identified with a unique domain name.
-    The ownership of the domain name is verified by pub.dev,
-    such as for the [dart.dev publisher][] on pub.dev by the Dart team.
+    一个*已验证发布者*可以由一名或多名用户组成，以唯一的域名作为标识。
+    pub.dev 会验证发布者对该域名的所有权。
+    例如，Dart 团队向 pub.dev 证明了自己拥有 dart.dev 域名，
+    因此 [dart.dev][dart.dev publisher] 是已验证发布者。
 
     [dart.dev publisher]: https://pub.dev/publishers/dart.dev
   related_links:
-    - text: "Verified publishers"
+    # - text: "Verified publishers"
+    - text: "已验证发布者"
       link: "/tools/pub/verified-publishers"
       type: "doc"
-    - text: "Publishing packages as verified publisher"
+    # - text: "Publishing packages as verified publisher"
+    - text: "以已验证发布者的身份发布 package"
       link: "/tools/pub/publishing#verified-publisher"
       type: "doc"
   labels:
     - "pub"
     - "packages"
+  alternate:
+    - "已验证发布者"
 
 - term: "Version constraint"
+  # short_description: |-
+  #   A constraint associated with each dependency that
+  #   specifies which versions a package is expected to work with.
   short_description: |-
-    A constraint associated with each dependency that
-    specifies which versions a package is expected to work with.
+    版本约束规定了 package 可以使用某个依赖的哪些版本。
+  # long_description: |-
+  #   A _version constraint_ is a specified range of compatible versions
+  #   of a [dependency][] for a package.
+  #   This can be a single version (`0.3.0`) or a range of versions (`^1.2.1`).
+  #   While `any` is also allowed, for performance reasons it's not recommended.
+  #
+  #   Library [packages][] should always specify version constraints
+  #   for each of their non-dev dependencies.
+  #   [Application packages][], on the other hand,
+  #   can allow any version of their dependencies,
+  #   since they use the [lockfile][] to manage their dependency versions.
   long_description: |-
-    A _version constraint_ is a specified range of compatible versions
-    of a [dependency][] for a package.
-    This can be a single version (`0.3.0`) or a range of versions (`^1.2.1`).
-    While `any` is also allowed, for performance reasons it's not recommended.
+    *版本约束* 指定了某个[依赖][dependency]与当前 package 兼容的版本范围。
+    你可以指定一个确切版本（如 `0.3.0`），也可以指定一个版本范围（如 `^1.2.1`）。
+    虽然也可以使用 `any` 允许任意版本，但出于性能考虑，不建议这样做。
 
-    Library [packages][] should always specify version constraints
-    for each of their non-dev dependencies.
-    [Application packages][], on the other hand,
-    can allow any version of their dependencies,
-    since they use the [lockfile][] to manage their dependency versions.
+    对于用作库的 [package][packages]，除开发依赖外，每个依赖都应指定版本约束。
+    [应用程序 package][Application packages] 使用[锁文件][lockfile]管理依赖版本，
+    因此可以不限定依赖的版本。
 
     [dependency]: #dependency
     [packages]: #package
     [Application packages]: #application-package
     [lockfile]: #lockfile
   related_links:
-    - text: "Version constraints"
+    # - text: "Version constraints"
+    - text: "版本约束"
       link: "/tools/pub/dependencies#version-constraints"
       type: "doc"
-    - text: "Pub versioning philosophy"
+    # - text: "Pub versioning philosophy"
+    - text: "pub 的版本管理原则"
       link: "/tools/pub/versioning"
       type: "doc"
-    - text: "Caret syntax"
+    # - text: "Caret syntax"
+    - text: "插入符（^）语法"
       link: "/tools/pub/dependencies#caret-syntax"
       type: "doc"
   labels:
     - "pub"
     - "packages"
+  alternate:
+    - "版本约束"
